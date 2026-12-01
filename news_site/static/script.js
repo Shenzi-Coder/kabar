@@ -25,11 +25,28 @@ async function refreshHotNews() {
     }
 }
 
-// ---- انیمیشن ورود کارت‌ها + عنوان داینامیک ----
+// ---- مدیریت تم (Dark/Light Mode) ----
+function initTheme() {
+    const toggleBtn = document.getElementById('themeToggle');
+    if (!toggleBtn) return;
+
+    // بررسی وضعیت اولیه دکمه بر اساس کلاس روی html
+    const isDark = document.documentElement.classList.contains('dark-mode');
+    toggleBtn.setAttribute('aria-pressed', isDark);
+
+    toggleBtn.addEventListener('click', () => {
+        const root = document.documentElement;
+        root.classList.toggle('dark-mode');
+        
+        const isNowDark = root.classList.contains('dark-mode');
+        localStorage.setItem('theme', isNowDark ? 'dark' : 'light');
+        toggleBtn.setAttribute('aria-pressed', isNowDark);
+    });
+}
+
+// ---- انیمیشن ورود کارت‌ها ----
 document.addEventListener('DOMContentLoaded', () => {
-    if (!document.title.includes('AvaNews')) {
-        document.title = 'AvaNews | ' + document.title;
-    }
+    initTheme();
 
     const cards = document.querySelectorAll('.news-card');
     cards.forEach((card, i) => {
