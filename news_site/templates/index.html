@@ -5,9 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AvaNews | پایگاه خبری تحلیلی</title>
     <meta name="description" content="آخرین اخبار و تحلیل‌های روز دنیا در پایگاه خبری AvaNews">
-    <!-- فونت مدرن وزیرمتن -->
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- اسکریپت تم برای جلوگیری از پرش رنگ در بارگذاری -->
+    <script>
+        (function() {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark-mode');
+            }
+        })();
+    </script>
 </head>
 <body>
 
@@ -20,16 +28,18 @@
         <div class="header-nav">
             <span class="pulse-dot"></span>
             <p class="subtitle">پایگاه خبری تحلیلی</p>
+            <button class="theme-toggle" id="themeToggle" aria-label="تغییر تم">
+                <span class="icon-sun">☀️</span>
+                <span class="icon-moon">🌙</span>
+            </button>
         </div>
     </div>
 </header>
 
 <div class="container">
 
-    <!-- ستون اصلی اخبار -->
     <main class="main-col">
         
-        <!-- بنر 90x728 بالای صفحه -->
         <div class="ad-box ad-banner-top desktop-only">
             <span class="ad-label">تبلیغات</span>
             <div id="mediaad-lYqaM"></div>
@@ -68,10 +78,8 @@
         </div>
     </main>
 
-    <!-- ستون کنار: تبلیغات و اخبار داغ -->
     <aside class="side-col">
         
-        <!-- جایگاه تبلیغاتی -->
         <div class="ad-box glow-border">
             <span class="ad-label">تبلیغات</span>
             <div id="mediaad-X2V91"></div>
@@ -96,13 +104,11 @@
             {% endfor %}
         </ul>
 
-        <!-- همسان ویدیو -->
         <div class="ad-box glow-border" style="margin-top: 25px;">
             <span class="ad-label">تبلیغات</span>
             <div id="mediaad-OnMl7"></div>
         </div>
 
-        <!-- بنر 300x200 -->
         <div class="ad-box glow-border" style="margin-top: 25px;">
             <span class="ad-label">تبلیغات</span>
             <div id="mediaad-DAq54"></div>
@@ -112,7 +118,6 @@
 
 </div>
 
-<!-- فوتر حماسی و مدرن -->
 <footer class="epic-footer">
     <div class="footer-glow"></div>
     <div class="footer-content">
@@ -136,7 +141,6 @@
     </div>
 </footer>
 
-<!-- اسکریپت اختصاصی تبیسل (MediaAd) -->
 <script type="text/javascript">
     (function (){
       const head = document.getElementsByTagName("head")[0];
