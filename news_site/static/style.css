@@ -1,36 +1,46 @@
+:root {
+    --bg-color: #f4f6f9;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --card-bg: #ffffff;
+    --primary: #203a43;
+    --primary-light: #2c5364;
+    --accent: #e74c3c;
+    --accent-hover: #c0392b;
+    --border: #e2e8f0;
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 25px -3px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 20px 40px -5px rgba(0, 0, 0, 0.15);
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, 'Iranian Sans', sans-serif;
+    font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
 }
 
 body {
-    background: #f4f6f9;
-    color: #222;
-    line-height: 1.7;
+    background: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-/* ---------- هدر ---------- */
-header {
-    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+/* ---------- هدر شیشه‌ای (Glassmorphism) ---------- */
+.glass-header {
+    background: linear-gradient(135deg, rgba(15, 32, 39, 0.95), rgba(32, 58, 67, 0.95), rgba(44, 83, 100, 0.95));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     color: #fff;
-    padding: 22px 20px;
-    box-shadow: 0 3px 15px rgba(0,0,0,0.2);
-    position: relative;
-    overflow: hidden;
-}
-
-header::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    right: -10%;
-    width: 300px;
-    height: 300px;
-    background: radial-gradient(circle, rgba(231,76,60,0.25), transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
 }
 
 .header-inner {
@@ -40,129 +50,122 @@ header::before {
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 12px;
-    position: relative;
-    z-index: 1;
+    gap: 15px;
 }
 
-/* ---------- لوگو ---------- */
 .logo {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     text-decoration: none;
     color: #fff;
-    transition: transform 0.3s;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 .logo:hover { transform: scale(1.05); }
 
 .logo-icon {
-    font-size: 30px;
-    animation: pulse 2s infinite;
+    font-size: 32px;
+    animation: float 3s ease-in-out infinite;
 }
 
-@keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.6; }
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
 }
 
 .logo-text {
     font-size: 28px;
     font-weight: 900;
     letter-spacing: 1px;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
 }
 
-.logo-accent {
-    color: #e74c3c;
-    font-weight: 900;
-}
+.logo-accent { color: var(--accent); }
 
 .subtitle {
-    opacity: 0.85;
     font-size: 14px;
-    margin-top: 2px;
+    color: rgba(255,255,255,0.8);
 }
 
-/* ---------- لینک بازگشت ---------- */
 .back-link {
-    display: inline-block;
     color: #fff;
     text-decoration: none;
-    background: rgba(255,255,255,0.15);
-    padding: 8px 16px;
+    background: rgba(255,255,255,0.1);
+    padding: 8px 18px;
     border-radius: 8px;
     font-size: 14px;
     transition: 0.3s;
     border: 1px solid rgba(255,255,255,0.2);
 }
 .back-link:hover {
-    background: rgba(231,76,60,0.8);
-    border-color: #e74c3c;
-    transform: translateX(-3px);
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-2px);
 }
 
-/* ---------- لی‌اوت ---------- */
+/* ---------- لی‌اوت اصلی ---------- */
 .container {
     max-width: 1200px;
     margin: 30px auto;
     display: grid;
     grid-template-columns: 1fr 320px;
-    gap: 25px;
+    gap: 30px;
     padding: 0 20px;
+    flex: 1;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 992px) {
     .container { grid-template-columns: 1fr; }
-    .logo-text { font-size: 22px; }
 }
 
 /* ---------- عنوان بخش‌ها ---------- */
 .section-title {
-    font-size: 22px;
-    margin-bottom: 15px;
-    color: #203a43;
-    border-right: 5px solid #e74c3c;
-    padding-right: 10px;
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: var(--primary);
+    border-right: 6px solid var(--accent);
+    padding-right: 12px;
+    font-weight: 800;
 }
 
-.hot-title { color: #e74c3c; }
+.hot-title { color: var(--accent); }
 
-/* ---------- کارت اخبار ---------- */
+/* ---------- کارت اخبار (مدرن) ---------- */
 .news-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 18px;
+    gap: 20px;
 }
 
 .news-card {
-    background: #fff;
-    border-radius: 12px;
+    background: var(--card-bg);
+    border-radius: 16px;
     overflow: hidden;
     text-decoration: none;
     color: inherit;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    transition: transform 0.25s, box-shadow 0.25s;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
     display: flex;
     flex-direction: column;
-    border: 1px solid #eef0f4;
+    border: 1px solid var(--border);
 }
 .news-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-    border-color: #e74c3c;
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(231, 76, 60, 0.3);
 }
 
+.card-img { overflow: hidden; }
 .card-img img {
     width: 100%;
-    height: 160px;
+    height: 170px;
     object-fit: cover;
-    transition: transform 0.4s;
+    transition: transform 0.5s ease;
 }
-.news-card:hover .card-img img { transform: scale(1.05); }
+.news-card:hover .card-img img { transform: scale(1.08); }
 
 .card-body {
-    padding: 14px;
+    padding: 18px;
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -170,181 +173,200 @@ header::before {
 
 .card-body h3 {
     font-size: 17px;
-    margin-bottom: 8px;
-    color: #203a43;
-    line-height: 1.4;
+    margin-bottom: 10px;
+    color: var(--primary);
+    line-height: 1.5;
+    font-weight: 700;
 }
 
 .summary {
-    font-size: 13px;
-    color: #666;
+    font-size: 13.5px;
+    color: var(--text-muted);
     flex: 1;
-    margin-bottom: 12px;
+    margin-bottom: 15px;
 }
 
 .card-footer {
     display: flex;
     justify-content: space-between;
     font-size: 12px;
-    color: #999;
-    border-top: 1px solid #eee;
-    padding-top: 8px;
+    color: #94a3b8;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    font-weight: 600;
 }
 
 /* ---------- اخبار داغ ---------- */
 .hot-list {
     list-style: none;
-    background: #fff;
-    border-radius: 12px;
-    padding: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    border: 1px solid #eef0f4;
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
 }
 
-.hot-list li { margin-bottom: 8px; }
+.hot-list li { margin-bottom: 10px; }
+.hot-list li:last-child { margin-bottom: 0; }
 
 .hot-list a {
     display: flex;
     align-items: center;
     text-decoration: none;
-    color: #333;
+    color: var(--text-main);
     padding: 10px;
-    border-radius: 8px;
+    border-radius: 10px;
     transition: 0.2s;
-    gap: 8px;
+    gap: 10px;
 }
-.hot-list a:hover { background: #fff3f3; }
+.hot-list a:hover { background: #f8fafc; transform: translateX(-3px); }
 
 .hot-badge {
-    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    background: linear-gradient(135deg, var(--accent), var(--accent-hover));
     color: #fff;
     width: 28px;
     height: 28px;
-    border-radius: 50%;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 13px;
     font-weight: bold;
     flex-shrink: 0;
-    box-shadow: 0 2px 5px rgba(231,76,60,0.4);
+    box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
 }
 
-.hot-text {
-    flex: 1;
-    font-size: 14px;
-    line-height: 1.4;
-}
-
-.hot-views {
-    font-size: 12px;
-    color: #e74c3c;
-    white-space: nowrap;
-    font-weight: 600;
-}
+.hot-text { flex: 1; font-size: 14px; line-height: 1.5; font-weight: 600; }
+.hot-views { font-size: 12px; color: var(--accent); font-weight: 700; }
 
 /* ---------- صفحه جزئیات خبر ---------- */
 .full-news {
-    background: #fff;
-    border-radius: 12px;
-    padding: 30px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    border: 1px solid #eef0f4;
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
 }
 
 .article-title {
-    font-size: 28px;
-    color: #203a43;
-    margin-bottom: 15px;
+    font-size: 30px;
+    color: var(--primary);
+    margin-bottom: 20px;
     line-height: 1.4;
+    font-weight: 900;
 }
 
 .article-meta {
     display: flex;
-    gap: 20px;
-    color: #888;
-    font-size: 13px;
-    border-bottom: 2px solid #eee;
-    padding-bottom: 15px;
-    margin-bottom: 20px;
+    gap: 25px;
+    color: var(--text-muted);
+    font-size: 14px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    font-weight: 600;
 }
 
+/* ایزوله کردن محتوای خبر (متناسب با فایل‌های جدید) */
+.article-content-wrapper {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+}
 .article-content {
     font-size: 16px;
-    line-height: 2;
+    line-height: 2.2;
+    color: #334155;
 }
 .article-content img {
     max-width: 100%;
-    border-radius: 8px;
-    margin: 15px 0;
-}
-.article-content h2, .article-content h3 {
-    color: #203a43;
-    margin: 20px 0 10px;
-}
-
-.article-actions {
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px solid #eee;
-    text-align: center;
-}
-
-.btn-back {
-    display: inline-block;
-    background: linear-gradient(135deg, #203a43, #2c5364);
-    color: #fff;
-    text-decoration: none;
-    padding: 12px 28px;
+    height: auto;
     border-radius: 10px;
-    font-size: 15px;
-    transition: 0.3s;
-    box-shadow: 0 4px 12px rgba(32,58,67,0.3);
+    margin: 20px 0;
+    box-shadow: var(--shadow-sm);
 }
-.btn-back:hover {
-    background: linear-gradient(135deg, #e74c3c, #c0392b);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(231,76,60,0.4);
+.article-content h1, .article-content h2, .article-content h3, .article-content h4 {
+    color: var(--primary);
+    margin: 25px 0 15px;
+    font-weight: 800;
 }
-
-/* ---------- حالت خالی ---------- */
-.empty {
-    color: #999;
+.article-content blockquote {
+    border-right: 4px solid var(--accent);
+    background: #f8fafc;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    color: var(--text-muted);
     font-style: italic;
-    padding: 15px;
-    text-align: center;
-    grid-column: 1 / -1;
 }
 
-/* ---------- فوتر ---------- */
-footer {
-    text-align: center;
-    padding: 25px 20px;
-    color: #888;
-    font-size: 13px;
-    margin-top: 40px;
-    background: #203a43;
+/* ---------- فوتر جدید و مدرن ---------- */
+.modern-footer {
+    background: #0f172a;
+    color: #94a3b8;
+    padding: 50px 20px 30px;
+    margin-top: 60px;
+    border-top: 5px solid var(--accent);
+    position: relative;
+    overflow: hidden;
 }
-.footer-inner {
+
+.modern-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 100% 0%, rgba(231, 76, 60, 0.1), transparent 50%);
+    pointer-events: none;
+}
+
+.footer-content {
     max-width: 1200px;
     margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    position: relative;
+    z-index: 1;
 }
+
+.footer-brand { max-width: 400px; }
 .footer-logo {
-    font-size: 20px;
+    font-size: 26px;
     font-weight: 900;
     color: #fff;
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
     letter-spacing: 1px;
 }
+.footer-desc { font-size: 14px; line-height: 1.8; color: #cbd5e1; }
 
-/* ---------- استایل پایه جایگاه تبلیغاتی ---------- */
+.footer-info { text-align: left; font-size: 14px; line-height: 2; }
+.footer-info strong { color: #fff; font-weight: 700; }
+.footer-info .copyright {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #64748b;
+    border-top: 1px solid #1e293b;
+    padding-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .footer-content { flex-direction: column; text-align: center; }
+    .footer-info { text-align: center; width: 100%; }
+}
+
+/* ---------- استایل جایگاه تبلیغاتی ---------- */
 .ad-box {
-    background: #fff;
-    border-radius: 12px;
+    background: var(--card-bg);
+    border-radius: 16px;
     padding: 15px;
     margin-bottom: 25px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: var(--shadow-sm);
     border: 1px dashed #cbd5e1;
     text-align: center;
     position: relative;
@@ -358,7 +380,7 @@ footer {
 
 .ad-label {
     position: absolute;
-    top: 8px;
+    top: 10px;
     right: 12px;
     font-size: 11px;
     color: #94a3b8;
@@ -368,18 +390,33 @@ footer {
     z-index: 2;
 }
 
-/* ---------- تنظیمات اختصاصی بنر بالای صفحه ---------- */
 .ad-banner-top {
     min-height: 90px;
     padding: 10px;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
     width: 100%;
-    overflow: hidden; /* جلوگیری از سرریز شدن بنر بزرگ */
 }
 
-/* مخفی کردن بنر بزرگ در موبایل و تبلت (عرض کمتر از 992 پیکسل) */
 @media (max-width: 992px) {
-    .desktop-only {
-        display: none !important;
-    }
+    .desktop-only { display: none !important; }
+}
+
+/* ---------- دکمه بازگشت ---------- */
+.article-actions { margin-top: 40px; text-align: center; }
+.btn-back {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(32, 58, 67, 0.3);
+}
+.btn-back:hover {
+    background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
 }
