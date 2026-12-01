@@ -6,6 +6,14 @@
     <title>{{ news.title }} | AvaNews</title>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        (function() {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark-mode');
+            }
+        })();
+    </script>
 </head>
 <body>
 
@@ -15,7 +23,13 @@
             <span class="logo-icon">⚡</span>
             <span class="logo-text">Ava<span class="logo-accent">News</span></span>
         </a>
-        <a href="{{ url_for('index') }}" class="back-link">⬅ بازگشت به صفحه اصلی</a>
+        <div class="header-nav">
+            <a href="{{ url_for('index') }}" class="back-link">⬅ بازگشت</a>
+            <button class="theme-toggle" id="themeToggle" aria-label="تغییر تم">
+                <span class="icon-sun">☀️</span>
+                <span class="icon-moon">🌙</span>
+            </button>
+        </div>
     </div>
 </header>
 
@@ -23,7 +37,6 @@
 
     <main class="main-col">
         
-        <!-- بنر بالای خبر -->
         <div class="ad-box ad-banner-top desktop-only">
             <span class="ad-label">تبلیغات</span>
             <div id="mediaad-lYqaM"></div>
@@ -39,14 +52,12 @@
                 </div>
             </div>
             
-            <!-- ایزوله کردن محتوای خبر -->
             <div class="article-content-wrapper">
                 <div class="article-content">
                     {{ news.content | safe }}
                 </div>
             </div>
             
-            <!-- بنر پایین خبر -->
             <div class="ad-box glow-border" style="margin-top: 40px;">
                 <span class="ad-label">تبلیغات</span>
                 <div id="mediaad-DAq54"></div>
@@ -93,7 +104,6 @@
 
 </div>
 
-<!-- فوتر حماسی و مدرن -->
 <footer class="epic-footer">
     <div class="footer-glow"></div>
     <div class="footer-content">
@@ -112,7 +122,6 @@
     </div>
 </footer>
 
-<!-- اسکریپت اختصاصی تبیسل (MediaAd) -->
 <script type="text/javascript">
     (function (){
       const head = document.getElementsByTagName("head")[0];
