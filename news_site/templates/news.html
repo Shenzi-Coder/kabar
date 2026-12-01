@@ -52,9 +52,12 @@
                 </div>
             </div>
             
+            <!-- ایزوله کردن کامل محتوای خبر -->
             <div class="article-content-wrapper">
-                <div class="article-content">
-                    {{ news.content | safe }}
+                <div class="isolated-content">
+                    <div class="article-content">
+                        {{ news.content | safe }}
+                    </div>
                 </div>
             </div>
             
@@ -133,5 +136,6 @@
     })();
 </script>
 
+<script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
