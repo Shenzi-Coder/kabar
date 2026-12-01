@@ -4,7 +4,11 @@ import json
 from datetime import datetime
 from flask import Flask, render_template, abort, jsonify
 from bs4 import BeautifulSoup
+from flask import render_template
 
+@app.route("/googlecace5d69c6a8c096.html")
+def google_verify():
+    return render_template("googlecace5d69c6a8c096.html")
 app = Flask(__name__)
 
 # ---------- برندینگ ----------
