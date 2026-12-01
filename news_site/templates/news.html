@@ -12,7 +12,7 @@
 <header class="glass-header">
     <div class="header-inner">
         <a href="{{ url_for('index') }}" class="logo">
-            <span class="logo-icon">📡</span>
+            <span class="logo-icon">⚡</span>
             <span class="logo-text">Ava<span class="logo-accent">News</span></span>
         </a>
         <a href="{{ url_for('index') }}" class="back-link">⬅ بازگشت به صفحه اصلی</a>
@@ -23,27 +23,31 @@
 
     <main class="main-col">
         
-        <!-- بنر 90x728 بالای صفحه خبر (در موبایل مخفی می‌شود) -->
+        <!-- بنر بالای خبر -->
         <div class="ad-box ad-banner-top desktop-only">
             <span class="ad-label">تبلیغات</span>
             <div id="mediaad-lYqaM"></div>
         </div>
 
         <article class="full-news">
-            <h1 class="article-title">{{ news.title }}</h1>
-            <div class="article-meta">
-                <span>📅 {{ news.date_str }}</span>
-                <span>👁 {{ view_count }} بازدید</span>
+            <div class="article-header">
+                <h1 class="article-title">{{ news.title }}</h1>
+                <div class="article-meta">
+                    <span class="meta-item">📅 {{ news.date_str }}</span>
+                    <span class="meta-item">👁 {{ view_count }} بازدید</span>
+                    <span class="meta-item">✍️ تحریریه AvaNews</span>
+                </div>
             </div>
-            <!-- این باکس محتوای خبر را ایزوله می‌کند تا استایل‌های خبر با سایت تداخل نکند -->
+            
+            <!-- ایزوله کردن محتوای خبر -->
             <div class="article-content-wrapper">
                 <div class="article-content">
                     {{ news.content | safe }}
                 </div>
             </div>
             
-            <!-- بنر 300x200 پایین خبر -->
-            <div class="ad-box" style="margin-top: 30px;">
+            <!-- بنر پایین خبر -->
+            <div class="ad-box glow-border" style="margin-top: 40px;">
                 <span class="ad-label">تبلیغات</span>
                 <div id="mediaad-DAq54"></div>
             </div>
@@ -56,13 +60,16 @@
 
     <aside class="side-col">
         
-        <!-- جایگاه تبلیغاتی قبلی -->
-        <div class="ad-box">
+        <div class="ad-box glow-border">
             <span class="ad-label">تبلیغات</span>
             <div id="mediaad-X2V91"></div>
         </div>
 
-        <h2 class="section-title hot-title">🔥 اخبار داغ</h2>
+        <div class="section-header">
+            <h2 class="section-title hot-title">⚡ اخبار داغ</h2>
+            <div class="section-line hot-line"></div>
+        </div>
+
         <ul class="hot-list">
             {% for h in hot_news %}
             <li>
@@ -77,8 +84,7 @@
             {% endfor %}
         </ul>
 
-        <!-- همسان ویدیو -->
-        <div class="ad-box" style="margin-top: 25px;">
+        <div class="ad-box glow-border" style="margin-top: 25px;">
             <span class="ad-label">تبلیغات</span>
             <div id="mediaad-OnMl7"></div>
         </div>
@@ -87,16 +93,20 @@
 
 </div>
 
-<!-- فوتر جدید و مدرن -->
-<footer class="modern-footer">
+<!-- فوتر حماسی و مدرن -->
+<footer class="epic-footer">
+    <div class="footer-glow"></div>
     <div class="footer-content">
         <div class="footer-brand">
-            <span class="footer-logo">📡 Ava<span class="logo-accent">News</span></span>
-            <p class="footer-desc">پایگاه خبری اوا نیوز، پیشرو در ارائه اخبار تحلیل‌محور و دقیق.</p>
+            <span class="footer-logo">⚡ Ava<span class="logo-accent">News</span></span>
+            <p class="footer-desc">پایگاه خبری اوا نیوز؛ پیشرو در ارائه اخبار تحلیل‌محور، دقیق و بی‌طرف.</p>
         </div>
         <div class="footer-info">
-            <p>طراحی و توسعه توسط <strong>الشن موسی‌زاده</strong></p>
-            <p>در شرکت برنامه‌نویسی <strong>شنزی (Shenzi)</strong></p>
+            <div class="creator-box">
+                <p>طراحی و توسعه داده شده توسط</p>
+                <h4>الشن موسی‌زاده</h4>
+                <p class="company">در شرکت برنامه‌نویسی <strong>شنزی (Shenzi)</strong></p>
+            </div>
             <p class="copyright">© 2026 AvaNews - تمامی حقوق محفوظ است.</p>
         </div>
     </div>
