@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AvaNews | آخرین اخبار</title>
-    <!-- فونت وزیرمتن برای ظاهر مدرن‌تر -->
+    <title>AvaNews | پایگاه خبری تحلیلی</title>
+    <meta name="description" content="آخرین اخبار و تحلیل‌های روز دنیا در پایگاه خبری AvaNews">
+    <!-- فونت مدرن وزیرمتن -->
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
@@ -13,10 +14,13 @@
 <header class="glass-header">
     <div class="header-inner">
         <a href="{{ url_for('index') }}" class="logo">
-            <span class="logo-icon">📡</span>
+            <span class="logo-icon">⚡</span>
             <span class="logo-text">Ava<span class="logo-accent">News</span></span>
         </a>
-        <p class="subtitle">آخرین اخبار و داغ‌ترین‌ها</p>
+        <div class="header-nav">
+            <span class="pulse-dot"></span>
+            <p class="subtitle">پایگاه خبری تحلیلی</p>
+        </div>
     </div>
 </header>
 
@@ -25,13 +29,16 @@
     <!-- ستون اصلی اخبار -->
     <main class="main-col">
         
-        <!-- بنر 90x728 بالای صفحه (در موبایل مخفی می‌شود) -->
+        <!-- بنر 90x728 بالای صفحه -->
         <div class="ad-box ad-banner-top desktop-only">
             <span class="ad-label">تبلیغات</span>
             <div id="mediaad-lYqaM"></div>
         </div>
 
-        <h2 class="section-title">آخرین اخبار</h2>
+        <div class="section-header">
+            <h2 class="section-title">🔥 آخرین اخبار</h2>
+            <div class="section-line"></div>
+        </div>
 
         <div class="news-grid" id="newsGrid">
             {% for n in news_list %}
@@ -39,9 +46,11 @@
                 {% if n.image %}
                 <div class="card-img">
                     <img src="{{ n.image }}" alt="{{ n.title }}" loading="lazy">
+                    <div class="card-img-overlay"></div>
                 </div>
                 {% endif %}
                 <div class="card-body">
+                    <div class="card-badge">خبر جدید</div>
                     <h3>{{ n.title }}</h3>
                     <p class="summary">{{ n.summary[:150] }}{% if n.summary|length > 150 %}...{% endif %}</p>
                     <div class="card-footer">
@@ -51,7 +60,10 @@
                 </div>
             </a>
             {% else %}
-            <p class="empty">هنوز خبری ثبت نشده است.</p>
+            <div class="empty-state">
+                <span class="empty-icon">📭</span>
+                <p>هنوز خبری ثبت نشده است.</p>
+            </div>
             {% endfor %}
         </div>
     </main>
@@ -59,13 +71,17 @@
     <!-- ستون کنار: تبلیغات و اخبار داغ -->
     <aside class="side-col">
         
-        <!-- جایگاه تبلیغاتی قبلی -->
-        <div class="ad-box">
+        <!-- جایگاه تبلیغاتی -->
+        <div class="ad-box glow-border">
             <span class="ad-label">تبلیغات</span>
             <div id="mediaad-X2V91"></div>
         </div>
 
-        <h2 class="section-title hot-title">🔥 اخبار داغ</h2>
+        <div class="section-header">
+            <h2 class="section-title hot-title">⚡ اخبار داغ</h2>
+            <div class="section-line hot-line"></div>
+        </div>
+        
         <ul class="hot-list" id="hotList">
             {% for h in hot_news %}
             <li>
@@ -81,13 +97,13 @@
         </ul>
 
         <!-- همسان ویدیو -->
-        <div class="ad-box" style="margin-top: 25px;">
+        <div class="ad-box glow-border" style="margin-top: 25px;">
             <span class="ad-label">تبلیغات</span>
             <div id="mediaad-OnMl7"></div>
         </div>
 
         <!-- بنر 300x200 -->
-        <div class="ad-box" style="margin-top: 25px;">
+        <div class="ad-box glow-border" style="margin-top: 25px;">
             <span class="ad-label">تبلیغات</span>
             <div id="mediaad-DAq54"></div>
         </div>
@@ -96,16 +112,25 @@
 
 </div>
 
-<!-- فوتر جدید و مدرن -->
-<footer class="modern-footer">
+<!-- فوتر حماسی و مدرن -->
+<footer class="epic-footer">
+    <div class="footer-glow"></div>
     <div class="footer-content">
         <div class="footer-brand">
-            <span class="footer-logo">📡 Ava<span class="logo-accent">News</span></span>
-            <p class="footer-desc">پایگاه خبری اوا نیوز، پیشرو در ارائه اخبار تحلیل‌محور و دقیق.</p>
+            <span class="footer-logo">⚡ Ava<span class="logo-accent">News</span></span>
+            <p class="footer-desc">پایگاه خبری اوا نیوز؛ پیشرو در ارائه اخبار تحلیل‌محور، دقیق و بی‌طرف. ما اخبار را نه فقط گزارش، بلکه تحلیل می‌کنیم.</p>
+            <div class="footer-socials">
+                <a href="#" class="social-btn">🌐</a>
+                <a href="#" class="social-btn">✈️</a>
+                <a href="#" class="social-btn">📷</a>
+            </div>
         </div>
         <div class="footer-info">
-            <p>طراحی و توسعه توسط <strong>الشن موسی‌زاده</strong></p>
-            <p>در شرکت برنامه‌نویسی <strong>شنزی (Shenzi)</strong></p>
+            <div class="creator-box">
+                <p>طراحی و توسعه داده شده توسط</p>
+                <h4>الشن موسی‌زاده</h4>
+                <p class="company">در شرکت برنامه‌نویسی <strong>شنزی (Shenzi)</strong></p>
+            </div>
             <p class="copyright">© 2026 AvaNews - تمامی حقوق محفوظ است.</p>
         </div>
     </div>
@@ -123,7 +148,6 @@
     })();
 </script>
 
-<!-- اسکریپت اصلی سایت -->
 <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
