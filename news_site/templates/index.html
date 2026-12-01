@@ -4,11 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AvaNews | آخرین اخبار</title>
+    <!-- فونت وزیرمتن برای ظاهر مدرن‌تر -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
-<header>
+<header class="glass-header">
     <div class="header-inner">
         <a href="{{ url_for('index') }}" class="logo">
             <span class="logo-icon">📡</span>
@@ -94,10 +96,18 @@
 
 </div>
 
-<footer>
-    <div class="footer-inner">
-        <span class="footer-logo">📡 Ava<span class="logo-accent">News</span></span>
-        <p>© 2024 AvaNews - تمامی حقوق محفوظ است</p>
+<!-- فوتر جدید و مدرن -->
+<footer class="modern-footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <span class="footer-logo">📡 Ava<span class="logo-accent">News</span></span>
+            <p class="footer-desc">پایگاه خبری اوا نیوز، پیشرو در ارائه اخبار تحلیل‌محور و دقیق.</p>
+        </div>
+        <div class="footer-info">
+            <p>طراحی و توسعه توسط <strong>الشن موسی‌زاده</strong></p>
+            <p>در شرکت برنامه‌نویسی <strong>شنزی (Shenzi)</strong></p>
+            <p class="copyright">© 2026 AvaNews - تمامی حقوق محفوظ است.</p>
+        </div>
     </div>
 </footer>
 
